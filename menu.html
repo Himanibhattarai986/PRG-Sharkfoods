@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | Shark Foods</title>
+  <meta name="description" content="Browse Shark Foods' dynamic menu including starters, main courses, mocktails, fresh bakery, and premium desserts.">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Custom menu styling */
+    .menu-header-banner {
+      padding: 60px 0;
+      background: linear-gradient(135deg, var(--accent-soft) 0%, var(--bg-primary) 100%);
+      border-bottom: 1px solid rgba(176, 75, 64, 0.05);
+      margin-bottom: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Desktop Header Navigation -->
+  <nav class="navbar navbar-expand-md sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <div class="navbar-logo">SF</div>
+        <span>SHARK</span> FOODS
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2 text-dark"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-md-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="tracking.html">Track Order</a></li>
+        </ul>
+        <div class="d-flex align-items-center">
+          <a href="cart.html" class="btn btn-nav-cart d-flex align-items-center gap-2">
+            <i class="bi bi-bag-heart-fill text-danger"></i>
+            <span>Cart</span>
+            <span class="cart-text text-secondary small font-sans fw-bold"></span>
+            <span class="cart-badge">0</span>
+          </a>
+          <div class="navbar-auth-container">
+            <a href="login.html" class="btn btn-outline-custom ms-2 py-2 px-3 rounded-pill" style="font-size:0.85rem;">
+              <i class="bi bi-person-fill me-1"></i>Login
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Bottom App Bar -->
+  <div class="mobile-nav-bar d-md-none">
+    <a href="index.html" class="mobile-nav-item">
+      <i class="bi bi-house-door"></i>
+      <span>Home</span>
+    </a>
+    <a href="menu.html" class="mobile-nav-item active">
+      <i class="bi bi-menu-button-wide"></i>
+      <span>Menu</span>
+    </a>
+    <a href="cart.html" class="mobile-nav-item">
+      <i class="bi bi-bag-heart"></i>
+      <span>Cart</span>
+      <span class="mobile-cart-badge" style="display: none;">0</span>
+    </a>
+    <a href="tracking.html" class="mobile-nav-item">
+      <i class="bi bi-geo-alt"></i>
+      <span>Tracking</span>
+    </a>
+    <a href="admin.html" class="mobile-nav-item">
+      <i class="bi bi-person-workspace"></i>
+      <span>Admin</span>
+    </a>
+  </div>
+
+  <!-- Menu Header Banner -->
+  <header class="menu-header-banner">
+    <div class="container text-center">
+      <span class="hero-subtitle mb-2">Our Offerings</span>
+      <h1 class="font-serif display-4">The Shark Foods Menu</h1>
+      <p class="text-secondary max-width-600 mx-auto">
+        Every dish is prepared using fresh local product, organic grains, and hand-selected ingredients to deliver absolute dining perfection.
+      </p>
+    </div>
+  </header>
+
+  <!-- Menu Catalog Grid Section -->
+  <main class="container mb-5">
+    <!-- Mobile Categories Slider Nav -->
+    <div class="d-block d-md-none">
+      <div class="mobile-category-swiper" id="mobile-categories-nav">
+        <!-- Dynamic Category Pills -->
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Desktop Sidebar navigation -->
+      <aside class="col-md-3 d-none d-md-block">
+        <div class="menu-sidebar" id="desktop-categories-nav">
+          <h5 class="mb-3 font-serif fw-bold text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">Categories</h5>
+          <!-- Dynamic Links -->
+        </div>
+      </aside>
+
+      <!-- Food Menu Catalog Content -->
+      <section class="col-md-9">
+        <div id="menu-catalog-container">
+          <!-- Dynamic Category Content and Grid Cards -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Food Item Details Quick View Modal -->
+  <div class="modal fade" id="itemDetailsModal" tabindex="-1" aria-labelledby="itemDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title font-serif h4" id="itemDetailsModalLabel">Food Item Details</h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" id="modal-details-body">
+          <!-- Dynamic content loaded here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <a class="navbar-brand d-flex align-items-center text-white mb-3" href="index.html">
+            <div class="navbar-logo bg-transparent border-white text-white">SF</div>
+            SHARK FOODS
+          </a>
+          <p class="footer-muted">
+            The culinary destination for fine dining, artisanal bakery, and handcrafted drinks delivered safely to your home.
+          </p>
+          <div class="mt-4">
+            <a href="#" class="social-circle"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-circle"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-circle"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-2">
+          <h5>Quick Links</h5>
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="menu.html" class="footer-link">Menu</a>
+          <a href="tracking.html" class="footer-link">Track Order</a>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <h5>Menu Categories</h5>
+          <a href="menu.html#Starters" class="footer-link">Tasty Starters</a>
+          <a href="menu.html#Main%20Course" class="footer-link">Hearty Mains</a>
+          <a href="menu.html#Drinks" class="footer-link">Drinks & Coffee</a>
+          <a href="menu.html#Bakery%20Items" class="footer-link">Artisanal Bakery</a>
+          <a href="menu.html#Desserts" class="footer-link">Sweet Desserts</a>
+        </div>
+        <div class="col-lg-3">
+          <h5>Store Location</h5>
+          <p class="footer-muted mb-2"><i class="bi bi-geo-alt me-2 text-danger"></i> New Baneshwor, Kathmandu, Nepal</p>
+          <p class="footer-muted mb-2"><i class="bi bi-telephone me-2 text-danger"></i> +977-1-4412345</p>
+          <p class="footer-muted"><i class="bi bi-envelope me-2 text-danger"></i> order@sharkfoods.com</p>
+        </div>
+      </div>
+      <hr class="my-5 border-secondary">
+      <div class="text-center footer-muted-50 small">
+        <p class="mb-0">&copy; 2026 Shark Foods. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Local State & App JS -->
+  <script src="js/state.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth-guard.js"></script>
+
+  <!-- Page specific Menu JS -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderMenuPage();
+      
+      // Handle navigation jumps when hashes change or page loads with a hash
+      setTimeout(() => {
+        if (window.location.hash) {
+          const id = decodeURIComponent(window.location.hash);
+          const target = document.querySelector(id);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // Highlight active in sidebar
+            const cleanName = id.substring(1);
+            document.querySelectorAll(".menu-sidebar-link").forEach(l => {
+              if (l.dataset.category === cleanName) l.classList.add("active");
+              else l.classList.remove("active");
+            });
+            document.querySelectorAll(".swiper-btn").forEach(l => {
+              if (l.dataset.category === cleanName) l.classList.add("active");
+              else l.classList.remove("active");
+            });
+          }
+        }
+      }, 300);
+    });
+
+    // Main Menu Rendering Logic
+    async function renderMenuPage() {
+      const menu = await getMenu();
+      const categories = ["Starters", "Main Course", "Drinks", "Bakery Items", "Desserts"];
+      
+      // Render Category Navs
+      const desktopNav = document.getElementById("desktop-categories-nav");
+      const mobileNav = document.getElementById("mobile-categories-nav");
+      const catalogContainer = document.getElementById("menu-catalog-container");
+      
+      if (!catalogContainer) return;
+      
+      // Clear
+      catalogContainer.innerHTML = "";
+      
+      // 1. Build Navigation Elements
+      let desktopNavHTML = `<h5 class="mb-3 font-serif fw-bold text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">Categories</h5>`;
+      let mobileNavHTML = "";
+      
+      categories.forEach((cat, idx) => {
+        const activeClass = idx === 0 ? "active" : "";
+        
+        desktopNavHTML += `
+          <a href="#${encodeURIComponent(cat)}" class="menu-sidebar-link ${activeClass}" data-category="${cat}" onclick="selectCategory(event, '${cat}')">
+            <i class="bi ${getCategoryIcon(cat)}"></i> ${cat}
+          </a>
+        `;
+        
+        mobileNavHTML += `
+          <a href="#${encodeURIComponent(cat)}" class="swiper-btn ${activeClass}" data-category="${cat}" onclick="selectCategory(event, '${cat}')">
+            ${cat}
+          </a>
+        `;
+      });
+      
+      if (desktopNav) desktopNav.innerHTML = desktopNavHTML;
+      if (mobileNav) mobileNav.innerHTML = mobileNavHTML;
+
+      // 2. Build Catalog Section-by-Section
+      categories.forEach(cat => {
+        const catItems = menu.filter(item => item.category === cat);
+        
+        let itemsGridHTML = "";
+        
+        if (catItems.length === 0) {
+          itemsGridHTML = `
+            <div class="col-12 py-5 text-center text-muted">
+              <i class="bi bi-egg-fried fs-1 d-block mb-2 text-danger opacity-25"></i>
+              No items available in this category currently.
+            </div>
+          `;
+        } else {
+          catItems.forEach(item => {
+            const badgeHTML = item.badge ? `<span class="product-badge">${item.badge}</span>` : "";
+            const formattedPrice = formatNPR(item.price);
+            
+            itemsGridHTML += `
+              <div class="col-md-6 col-lg-4 mb-4">
+                <div class="product-card">
+                  <div class="product-image-container">
+                    ${badgeHTML}
+                    <img src="${item.image}" alt="${item.name}" class="product-image-circle" onclick="openItemDetails('${item.id}')" style="cursor: pointer;">
+                  </div>
+                  <div class="product-content">
+                    <h3 class="product-title" onclick="openItemDetails('${item.id}')" style="cursor: pointer;">${item.name}</h3>
+                    <p class="product-desc">${item.description}</p>
+                    <div class="product-price-row">
+                      <span class="product-price">${formattedPrice}</span>
+                    </div>
+                    <div class="d-grid gap-2">
+                      <button class="btn-card-order" onclick="guardedAddToCart('${item.id}', 1)"><i class="bi bi-cart-plus me-2"></i>Add to Cart</button>
+                      <button class="btn-card-view" onclick="openItemDetails('${item.id}')">Quick View</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          });
+        }
+        
+        catalogContainer.innerHTML += `
+          <div id="${cat}" class="menu-category-section mb-5" style="scroll-margin-top: 90px;">
+            <div class="d-flex align-items-center gap-3 mb-4 pb-2 border-bottom">
+              <div class="fs-2 text-danger"><i class="bi ${getCategoryIcon(cat)}"></i></div>
+              <h2 class="font-serif fw-bold mb-0">${cat}</h2>
+            </div>
+            <div class="row">
+              ${itemsGridHTML}
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // Helper for category icons
+    function getCategoryIcon(category) {
+      switch (category) {
+        case "Starters": return "bi-egg-fried";
+        case "Main Course": return "bi-fire";
+        case "Drinks": return "bi-cup-straw";
+        case "Bakery Items": return "bi-bag-fill";
+        case "Desserts": return "bi-cake2";
+        default: return "bi-egg-fried";
+      }
+    }
+
+    // Custom Category Selector clicking
+    window.selectCategory = function(e, category) {
+      e.preventDefault();
+      
+      // Update link active classes
+      document.querySelectorAll(".menu-sidebar-link").forEach(l => {
+        if (l.dataset.category === category) l.classList.add("active");
+        else l.classList.remove("active");
+      });
+      
+      document.querySelectorAll(".swiper-btn").forEach(l => {
+        if (l.dataset.category === category) l.classList.add("active");
+        else l.classList.remove("active");
+      });
+      
+      // Scroll to target section
+      const target = document.getElementById(category);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // Update URL hash without jumping
+        history.pushState(null, null, '#' + encodeURIComponent(category));
+      }
+    };
+
+    // Global guarded add to cart function
+    window.guardedAddToCart = function(itemId, qty = 1) {
+      if (!isLoggedIn()) {
+        showToast("Please login to add items to your cart.");
+        setTimeout(() => {
+          window.location.href = "login.html?redirect=menu.html";
+        }, 1000);
+        return;
+      }
+      
+      const user = getCurrentUser();
+      if (user && user.role === 'admin') {
+        showToast("Admins are not allowed to place orders.");
+        return;
+      }
+      
+      addToCart(itemId, qty);
+    };
+
+    // Open Item Details Modal dynamically with reviews widget
+    window.openItemDetails = async function(itemId) {
+      const item = await getMenuItem(itemId);
+      if (!item) return;
+      
+      const modalBody = document.getElementById("modal-details-body");
+      if (!modalBody) return;
+      
+      // Split ingredients list
+      const ingredientsHTML = item.ingredients 
+        ? item.ingredients.split(',').map(ing => `<li class="small text-secondary"><i class="bi bi-check text-danger me-1"></i>${ing.trim()}</li>`).join('')
+        : `<li class="small text-secondary">Fresh house ingredients</li>`;
+        
+      // Compute average rating display
+      const avgRating = item.averageRating || 0;
+      const totalReviews = item.reviews ? item.reviews.length : 0;
+      let starsHTML = '';
+      for (let i = 1; i <= 5; i++) {
+        if (i <= Math.round(avgRating)) {
+          starsHTML += '<i class="bi bi-star-fill text-warning me-1"></i>';
+        } else {
+          starsHTML += '<i class="bi bi-star text-secondary me-1"></i>';
+        }
+      }
+      const ratingDisplayHTML = `
+        <div class="d-flex align-items-center mb-3">
+          <div class="me-2">${starsHTML}</div>
+          <span class="text-secondary small">(${avgRating.toFixed(1)} / 5 from ${totalReviews} reviews)</span>
+        </div>
+      `;
+
+      // Render existing reviews list
+      let reviewsListHTML = '';
+      if (item.reviews && item.reviews.length > 0) {
+        reviewsListHTML = item.reviews.map(r => {
+          let rStars = '';
+          for (let i = 1; i <= 5; i++) {
+            rStars += i <= r.rating ? '<i class="bi bi-star-fill text-warning me-1 small"></i>' : '<i class="bi bi-star text-secondary me-1 small"></i>';
+          }
+          const reviewDate = r.date ? new Date(r.date).toLocaleDateString() : 'Recently';
+          return `
+            <div class="border-bottom py-2">
+              <div class="d-flex justify-content-between mb-1">
+                <strong class="small">${r.customerName}</strong>
+                <span class="text-secondary" style="font-size: 0.75rem;">${reviewDate}</span>
+              </div>
+              <div class="mb-1">${rStars}</div>
+              <p class="text-secondary small mb-0">${r.reviewText}</p>
+            </div>
+          `;
+        }).join('');
+      } else {
+        reviewsListHTML = '<p class="text-secondary small italic">No reviews yet for this item.</p>';
+      }
+
+      // Render review submission form (visible to logged-in customers who aren't admins)
+      let reviewFormHTML = '';
+      const currentUser = getCurrentUser();
+      if (currentUser && currentUser.role !== 'admin') {
+        reviewFormHTML = `
+          <div class="mt-2 pt-2 border-top">
+            <h5 class="fw-bold mb-2" style="font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px;">Write a Review</h5>
+            <form id="submit-review-form" onsubmit="handleReviewSubmit(event, '${item.id}')">
+              <div class="mb-2">
+                <label class="form-label small mb-1 text-secondary">Rating</label>
+                <select class="form-select form-select-sm" id="review-rating" required style="max-width: 150px;">
+                  <option value="5">5 - Excellent</option>
+                  <option value="4">4 - Very Good</option>
+                  <option value="3">3 - Good</option>
+                  <option value="2">2 - Fair</option>
+                  <option value="1">1 - Poor</option>
+                </select>
+              </div>
+              <div class="mb-2">
+                <label class="form-label small mb-1 text-secondary">Your Review</label>
+                <textarea class="form-control form-control-sm" id="review-text" rows="2" placeholder="Share your experience with this food item..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-sm btn-primary-custom py-2 px-3">Submit Review</button>
+            </form>
+          </div>
+        `;
+      } else if (currentUser && currentUser.role === 'admin') {
+        reviewFormHTML = '<p class="text-secondary small italic mt-2 pt-2 border-top">Admins cannot review items.</p>';
+      } else {
+        reviewFormHTML = `
+          <p class="text-secondary small italic mt-2 pt-2 border-top">
+            Please <a href="login.html?redirect=menu.html" class="text-danger fw-bold">login</a> to write a review.
+          </p>
+        `;
+      }
+
+      modalBody.innerHTML = `
+        <div class="row align-items-center mb-4">
+          <div class="col-md-5 text-center mb-4 mb-md-0">
+            <img src="${item.image}" alt="${item.name}" class="img-fluid rounded-4 shadow border" style="max-height: 280px; object-fit: cover;">
+          </div>
+          <div class="col-md-7 ps-md-4">
+            <span class="badge bg-light text-danger border mb-2">${item.category}</span>
+            <h3 class="font-serif fw-bold mb-1">${item.name}</h3>
+            ${ratingDisplayHTML}
+            <div class="fs-4 text-danger fw-bold mb-3">${formatNPR(item.price)}</div>
+            <p class="text-secondary small mb-4">${item.description}</p>
+            
+            <h5 class="fw-bold mb-2" style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px;">Ingredients:</h5>
+            <ul class="list-unstyled row row-cols-2 g-1 mb-4">
+              ${ingredientsHTML}
+            </ul>
+            
+            <div class="d-flex align-items-center gap-3">
+              <div class="quantity-selector">
+                <button class="quantity-btn" onclick="adjustModalQty(-1)">-</button>
+                <input type="number" id="modal-qty" class="quantity-input" value="1" min="1" readonly>
+                <button class="quantity-btn" onclick="adjustModalQty(1)">+</button>
+              </div>
+              <button class="btn btn-primary-custom flex-grow-1" onclick="modalAddToCart('${item.id}')">
+                <i class="bi bi-cart-plus me-2"></i>Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row mt-4 pt-4 border-top">
+          <div class="col-md-6 mb-4 mb-md-0">
+            <h5 class="fw-bold mb-3" style="font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px;">Customer Reviews</h5>
+            <div class="reviews-list-container" style="max-height: 250px; overflow-y: auto; padding-right: 5px;">
+              ${reviewsListHTML}
+            </div>
+          </div>
+          <div class="col-md-6">
+            ${reviewFormHTML}
+          </div>
+        </div>
+      `;
+      
+      const myModal = new bootstrap.Modal(document.getElementById('itemDetailsModal'));
+      myModal.show();
+    };
+
+    // Modal Qty adjuster
+    window.adjustModalQty = function(amount) {
+      const qtyInput = document.getElementById("modal-qty");
+      if (!qtyInput) return;
+      
+      let val = parseInt(qtyInput.value) + amount;
+      if (val < 1) val = 1;
+      qtyInput.value = val;
+    };
+
+    // Add to Cart from modal
+    window.modalAddToCart = function(itemId) {
+      const user = getCurrentUser();
+      if (user && user.role === 'admin') {
+        showToast("Admins are not allowed to place orders.");
+        return;
+      }
+
+      if (!isLoggedIn()) {
+        showToast("Please login to add items to your cart.");
+        setTimeout(() => {
+          window.location.href = "login.html?redirect=menu.html";
+        }, 1000);
+        return;
+      }
+
+      const qtyInput = document.getElementById("modal-qty");
+      if (!qtyInput) return;
+      
+      const qty = parseInt(qtyInput.value);
+      const success = addToCart(itemId, qty);
+      
+      if (success) {
+        // Hide Bootstrap modal
+        const modalEl = document.getElementById('itemDetailsModal');
+        const modal = bootstrap.Modal.getInstance(modalEl);
+        if (modal) modal.hide();
+      }
+    };
+
+    // Handle Review form submission
+    window.handleReviewSubmit = async function(event, itemId) {
+      event.preventDefault();
+      
+      const rating = document.getElementById("review-rating").value;
+      const reviewText = document.getElementById("review-text").value;
+      const currentUser = getCurrentUser();
+      
+      if (!currentUser) {
+        showToast("Please log in to submit a review.");
+        return;
+      }
+      
+      try {
+        const response = await fetch(`/api/menu/${itemId}/reviews`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            rating,
+            reviewText,
+            customerName: currentUser.name,
+            customerEmail: currentUser.email
+          })
+        });
+        
+        const data = await response.json();
+        if (response.ok) {
+          showToast("Review submitted successfully!");
+          
+          // Re-render menu page to show new average ratings if any
+          await renderMenuPage();
+          
+          // Refresh details modal with the new review
+          await openItemDetails(itemId);
+        } else {
+          showToast(data.error || "Failed to submit review.");
+        }
+      } catch (err) {
+        console.error("Error submitting review:", err);
+        showToast("Error submitting review. Please try again.");
+      }
+    };
+  </script>
+</body>
+</html>

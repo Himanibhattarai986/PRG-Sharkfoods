@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Your Order | Shark Foods</title>
+  <meta name="description"
+    content="Track your Shark Foods delivery status in real-time. Fast hot food delivery in Kathmandu.">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .track-header-banner {
+      padding: 40px 0;
+      background: linear-gradient(135deg, var(--accent-soft) 0%, var(--bg-primary) 100%);
+      border-bottom: 1px solid rgba(176, 75, 64, 0.05);
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Desktop Header Navigation -->
+  <nav class="navbar navbar-expand-md sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <div class="navbar-logo">SF</div>
+        <span>SHARK</span> FOODS
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+        aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2 text-dark"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-md-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="tracking.html">Track Order</a></li>
+          <li class="nav-item"><a class="nav-link" href="admin.html">Admin</a></li>
+        </ul>
+        <div class="d-flex align-items-center">
+          <a href="cart.html" class="btn btn-nav-cart d-flex align-items-center gap-2">
+            <i class="bi bi-bag-heart-fill text-danger"></i>
+            <span>Cart</span>
+            <span class="cart-text text-secondary small font-sans fw-bold"></span>
+            <span class="cart-badge">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Bottom App Bar -->
+  <div class="mobile-nav-bar d-md-none">
+    <a href="index.html" class="mobile-nav-item">
+      <i class="bi bi-house-door"></i>
+      <span>Home</span>
+    </a>
+    <a href="menu.html" class="mobile-nav-item">
+      <i class="bi bi-menu-button-wide"></i>
+      <span>Menu</span>
+    </a>
+    <a href="cart.html" class="mobile-nav-item">
+      <i class="bi bi-bag-heart"></i>
+      <span>Cart</span>
+      <span class="mobile-cart-badge" style="display: none;">0</span>
+    </a>
+    <a href="tracking.html" class="mobile-nav-item active">
+      <i class="bi bi-geo-alt"></i>
+      <span>Tracking</span>
+    </a>
+    <a href="admin.html" class="mobile-nav-item">
+      <i class="bi bi-person-workspace"></i>
+      <span>Admin</span>
+    </a>
+  </div>
+
+  <!-- Header Banner -->
+  <header class="track-header-banner">
+    <div class="container text-center">
+      <h1 class="font-serif display-5 mb-1">Live Order Status</h1>
+      <p class="text-secondary mb-0">Follow your meal's journey from our kitchen to your doorstep.</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mb-5">
+    <!-- View 1: Search Order ID Form & Order History -->
+    <div id="no-order-view" class="row justify-content-center py-5" style="display: none;">
+      <div class="col-md-6 col-lg-5" id="track-search-col">
+        <div class="form-card text-center">
+          <div class="mb-4">
+            <i class="bi bi-compass-fill text-danger opacity-25" style="font-size: 5rem;"></i>
+          </div>
+          <h3 class="font-serif fw-bold mb-3">Track Existing Order</h3>
+          <p class="text-secondary small mb-4">Enter the Order ID printed on your receipt (e.g. SF-1234 or SF-8723) to
+            see real-time updates.</p>
+
+          <form id="track-search-form" class="row g-2">
+            <div class="col-12 mb-2">
+              <input type="text" class="form-control text-center fs-5 fw-bold" id="search-id" placeholder="SF-XXXX"
+                required>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary-custom w-100 py-2">Locate Order</button>
+            </div>
+          </form>
+
+          <!-- Login Promo (Only shown to Guests) -->
+          <div id="login-promo" class="mt-4 border-top pt-3 text-center">
+            <p class="small text-secondary mb-2">Logged-in customers can view their complete order history.</p>
+            <a href="login.html?redirect=tracking.html"
+              class="btn btn-sm btn-secondary-custom rounded-pill py-2 px-3"><i
+                class="bi bi-box-arrow-in-right me-1"></i>Login / Register</a>
+          </div>
+
+          <!-- Helper hint to mock ID -->
+        </div>
+      </div>
+
+      <!-- Order History (Only visible if logged in) -->
+      <div class="col-md-6" id="track-history-col" style="display: none;">
+        <div class="form-card h-100">
+          <h3 class="font-serif fw-bold mb-3"><i class="bi bi-clock-history text-danger me-2"></i>Your Order History
+          </h3>
+          <p class="text-secondary small mb-4">A complete record of your culinary orders with Shark Foods.</p>
+
+          <div id="customer-orders-list" style="max-height: 350px; overflow-y: auto; padding-right: 5px;">
+            <!-- Dynamic Content -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- View 2: Active Stepper Tracking Details -->
+    <div id="active-track-view" style="display: none;">
+
+      <div class="row mb-4">
+        <div class="col-md-8">
+          <div class="d-flex align-items-center gap-3">
+            <h2 class="font-serif fw-bold mb-0">Order: <span id="lbl-order-id" class="text-danger">SF-0000</span></h2>
+            <span class="badge bg-light text-danger border" id="lbl-payment-method">Cash on Delivery</span>
+          </div>
+          <p class="text-secondary mt-1 mb-0">Placed on <span id="lbl-order-date">Date Time</span></p>
+        </div>
+        <!-- Time status -->
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+          <div class="d-inline-block bg-white p-3 rounded-3 shadow-sm border">
+            <span class="small text-secondary d-block text-uppercase fw-bold"
+              style="font-size:0.7rem; letter-spacing:0.5px;">Estimated Delivery</span>
+            <span class="fs-4 fw-bold text-danger" id="lbl-countdown">35 Mins</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stepper Container Card -->
+      <section class="tracking-wrapper">
+
+        <!-- Desktop Stepper Horizontal -->
+        <div class="stepper-horizontal">
+          <div class="stepper-progress-bar" id="lbl-progress-bar"></div>
+
+          <div class="step-node" id="step-h-1">
+            <div class="step-icon-circle"><i class="bi bi-file-earmark-check"></i></div>
+            <div class="step-title">Order Placed</div>
+            <div class="step-time">Checked</div>
+          </div>
+
+          <div class="step-node" id="step-h-2">
+            <div class="step-icon-circle"><i class="bi bi-hand-thumbs-up"></i></div>
+            <div class="step-title">Accepted</div>
+            <div class="step-time">Pending</div>
+          </div>
+
+          <div class="step-node" id="step-h-3">
+            <div class="step-icon-circle"><i class="bi bi-egg-fried"></i></div>
+            <div class="step-title">Preparing</div>
+            <div class="step-time">Pending</div>
+          </div>
+
+          <div class="step-node" id="step-h-4">
+            <div class="step-icon-circle"><i class="bi bi-box-seam"></i></div>
+            <div class="step-title">Ready for Delivery</div>
+            <div class="step-time">Pending</div>
+          </div>
+
+          <div class="step-node" id="step-h-5">
+            <div class="step-icon-circle"><i class="bi bi-house-check"></i></div>
+            <div class="step-title">Delivered</div>
+            <div class="step-time">Pending</div>
+          </div>
+        </div>
+
+        <!-- Mobile Stepper Vertical -->
+        <div class="stepper-vertical">
+          <div class="stepper-vertical-progress" id="lbl-progress-bar-v"></div>
+
+          <div class="step-node-v" id="step-v-1">
+            <div class="step-icon-circle-v"><i class="bi bi-check"></i></div>
+            <div class="step-content-v">
+              <h5 class="step-title-v mb-0">Order Placed</h5>
+              <small class="text-secondary" id="step-time-v-1">Completed</small>
+            </div>
+          </div>
+
+          <div class="step-node-v" id="step-v-2">
+            <div class="step-icon-circle-v"><i class="bi bi-check"></i></div>
+            <div class="step-content-v">
+              <h5 class="step-title-v mb-0">Accepted by Kitchen</h5>
+              <small class="text-secondary" id="step-time-v-2">Waiting</small>
+            </div>
+          </div>
+
+          <div class="step-node-v" id="step-v-3">
+            <div class="step-icon-circle-v"><i class="bi bi-check"></i></div>
+            <div class="step-content-v">
+              <h5 class="step-title-v mb-0">Preparing Food</h5>
+              <small class="text-secondary" id="step-time-v-3">Waiting</small>
+            </div>
+          </div>
+
+          <div class="step-node-v" id="step-v-4">
+            <div class="step-icon-circle-v"><i class="bi bi-check"></i></div>
+            <div class="step-content-v">
+              <h5 class="step-title-v mb-0">Out for Delivery</h5>
+              <small class="text-secondary" id="step-time-v-4">Waiting</small>
+            </div>
+          </div>
+
+          <div class="step-node-v" id="step-v-5">
+            <div class="step-icon-circle-v"><i class="bi bi-check"></i></div>
+            <div class="step-content-v">
+              <h5 class="step-title-v mb-0">Delivered</h5>
+              <small class="text-secondary" id="step-time-v-5">Waiting</small>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <div class="row">
+        <!-- Client detail card (Col 6) -->
+        <section class="col-md-6 mb-4 mb-md-0">
+          <div class="cart-card h-100">
+            <h4 class="font-serif fw-bold mb-3 border-bottom pb-2">Rider & Delivery Info</h4>
+            <div class="d-flex align-items-center mb-3">
+              <div class="bg-light p-3 rounded-circle me-3 border">
+                <i class="bi bi-person-badge fs-3 text-danger"></i>
+              </div>
+              <div>
+                <h6 class="mb-0 fw-bold" id="lbl-rider-name">Prashant Thapa</h6>
+                <span class="text-muted small">Shark Delivery Associate (+977 9801234567)</span>
+              </div>
+            </div>
+            <hr class="my-3">
+            <div class="small text-secondary mb-2">
+              <strong class="text-dark">Customer Name:</strong> <span id="lbl-cust-name" class="text-secondary"> Nupur
+                Lamichhane</span>
+            </div>
+            <div class="small text-secondary mb-2">
+              <strong class="text-dark">Phone Number:</strong> <span id="lbl-cust-phone"
+                class="text-secondary">9841234567</span>
+            </div>
+            <div class="small text-secondary">
+              <strong class="text-dark">Drop Location:</strong> <span id="lbl-cust-address" class="text-secondary">New
+                Baneshwor, Kathmandu</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Receipt items list card (Col 6) -->
+        <section class="col-md-6">
+          <div class="cart-card">
+            <h4 class="font-serif fw-bold mb-3 border-bottom pb-2">Receipt Invoice</h4>
+            <div id="receipt-items-list" class="mb-3">
+              <!-- Rendered items -->
+            </div>
+            <div class="summary-row small">
+              <span>Subtotal</span>
+              <span id="lbl-subtotal">Rs. 0.00</span>
+            </div>
+            <div class="summary-row small">
+              <span>Delivery Fee</span>
+              <span>Rs. 100.00</span>
+            </div>
+            <div class="summary-row small">
+              <span>VAT (13%)</span>
+              <span id="lbl-vat">Rs. 0.00</span>
+            </div>
+            <div class="summary-row total mb-0 pb-0 border-bottom-0">
+              <span class="fs-5">Grand Total</span>
+              <span class="fs-5" id="lbl-total">Rs. 0.00</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <a class="navbar-brand d-flex align-items-center text-white mb-3" href="index.html">
+            <div class="navbar-logo bg-transparent border-white text-white">SF</div>
+            SHARK FOODS
+          </a>
+          <p class="text-muted">
+            The culinary destination for fine dining, artisanal bakery, and handcrafted drinks delivered safely to your
+            home.
+          </p>
+          <div class="mt-4">
+            <a href="#" class="social-circle"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-circle"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-circle"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-2">
+          <h5>Quick Links</h5>
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="menu.html" class="footer-link">Menu</a>
+          <a href="tracking.html" class="footer-link">Track Order</a>
+          <a href="admin.html" class="footer-link">Admin Dashboard</a>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <h5>Menu Categories</h5>
+          <a href="menu.html#Starters" class="footer-link">Tasty Starters</a>
+          <a href="menu.html#Main%20Course" class="footer-link">Hearty Mains</a>
+          <a href="menu.html#Drinks" class="footer-link">Drinks & Coffee</a>
+          <a href="menu.html#Bakery%20Items" class="footer-link">Artisanal Bakery</a>
+          <a href="menu.html#Desserts" class="footer-link">Sweet Desserts</a>
+        </div>
+        <div class="col-lg-3">
+          <h5>Store Location</h5>
+          <p class="footer-muted mb-2"><i class="bi bi-geo-alt me-2 text-danger"></i> New Baneshwor, Kathmandu, Nepal</p>
+          <p class="footer-muted mb-2"><i class="bi bi-telephone me-2 text-danger"></i> +977-1-4412345</p>
+          <p class="footer-muted"><i class="bi bi-envelope me-2 text-danger"></i> order@sharkfoods.com</p>
+        </div>
+      </div>
+      <hr class="my-5 border-secondary">
+      <div class="text-center footer-muted-50 small">
+        <p class="mb-0">&copy; 2026 Shark Foods. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Local State & App JS -->
+  <script src="js/state.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Page specific Tracking JS -->
+  <script>
+    let activeOrderId = null;
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const orderIdParam = urlParams.get("orderId");
+
+      const noOrderView = document.getElementById("no-order-view");
+      const activeTrackView = document.getElementById("active-track-view");
+
+      if (orderIdParam) {
+        const order = await getOrder(orderIdParam);
+        if (order) {
+          activeOrderId = orderIdParam;
+          noOrderView.style.display = "none";
+          activeTrackView.style.display = "block";
+          renderTrackingInfo(order);
+
+          // Poll database every 2 seconds to check status updates from Admin Dashboard
+          setInterval(async () => {
+            const reloadedOrder = await getOrder(activeOrderId);
+            if (reloadedOrder) {
+              renderTrackingInfo(reloadedOrder);
+            }
+          }, 2000);
+
+        } else {
+          alert("Order ID not found in database.");
+          window.location.href = "tracking.html";
+        }
+      } else {
+        noOrderView.style.display = "flex";
+        activeTrackView.style.display = "none";
+        setupSearchHandler();
+        renderCustomerHistory();
+      }
+    });
+
+    // Render past orders history for customer accounts
+    async function renderCustomerHistory() {
+      const currentUser = getCurrentUser();
+      const loginPromo = document.getElementById("login-promo");
+      const historyCol = document.getElementById("track-history-col");
+      const searchCol = document.getElementById("track-search-col");
+      const ordersList = document.getElementById("customer-orders-list");
+
+      if (!ordersList) return;
+
+      if (currentUser) {
+        if (loginPromo) loginPromo.style.display = "none";
+
+        let orders = await getOrders();
+        if (currentUser.role !== 'admin') {
+          orders = orders.filter(o =>
+            o.customerEmail &&
+            o.customerEmail.toLowerCase() === currentUser.email.toLowerCase()
+          );
+        }
+
+        if (searchCol) {
+          searchCol.className = "col-md-6";
+        }
+        if (historyCol) {
+          historyCol.style.display = "block";
+        }
+
+        if (orders.length === 0) {
+          ordersList.innerHTML = `
+            <div class="text-center py-5">
+              <i class="bi bi-bag-x fs-1 text-muted d-block mb-3"></i>
+              <h5 class="text-muted">No orders yet</h5>
+              <a href="menu.html" class="btn btn-primary-custom mt-3">Order Now</a>
+            </div>
+          `;
+          return;
+        }
+
+        ordersList.innerHTML = orders.map(order => {
+          let badgeClass = "bg-light text-dark";
+          if (order.status === "Placed") badgeClass = "bg-warning-subtle text-warning-emphasis border";
+          if (order.status === "Accepted") badgeClass = "bg-info-subtle text-info-emphasis border";
+          if (order.status === "Preparing") badgeClass = "bg-primary-subtle text-primary-emphasis border";
+          if (order.status === "Ready for Delivery") badgeClass = "bg-success-subtle text-success-emphasis border";
+          if (order.status === "Delivered") badgeClass = "bg-light text-secondary border";
+
+          const itemsSummary = order.items.map(i => `${i.name} x${i.qty}`).join(", ");
+          const formattedDate = new Date(order.timestamp).toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
+          });
+
+          return `
+            <div class="card p-3 mb-2 border rounded-3 shadow-sm" style="transition: all 0.2s ease;">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="fw-bold text-danger">#${order.id}</span>
+                <span class="badge ${badgeClass}" style="font-size:0.75rem;">${order.status}</span>
+              </div>
+              <div class="small text-secondary mb-2" style="font-size:0.8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${itemsSummary}">
+                <strong>Items:</strong> ${itemsSummary}
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-2 border-top pt-2">
+                <span class="small text-muted">${formattedDate}</span>
+                <div class="d-flex gap-2">
+                  <span class="small fw-bold text-dark">${formatNPR(order.total)}</span>
+                  <a href="tracking.html?orderId=${order.id}" class="btn btn-sm btn-outline-custom px-2 py-0" style="font-size:0.75rem;">Track</a>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+      } else {
+        if (loginPromo) loginPromo.style.display = "block";
+        if (historyCol) historyCol.style.display = "none";
+        if (searchCol) searchCol.className = "col-md-6 col-lg-5";
+      }
+    }
+
+    // Setup track search form
+    function setupSearchHandler() {
+      const form = document.getElementById("track-search-form");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = document.getElementById("search-id").value.trim().toUpperCase();
+        if (id) {
+          window.location.href = `tracking.html?orderId=${id}`;
+        }
+      });
+    }
+
+    // Render Timeline Stepper States
+    function renderTrackingInfo(order) {
+      document.getElementById("lbl-order-id").textContent = order.id;
+      document.getElementById("lbl-order-date").textContent = new Date(order.timestamp).toLocaleString();
+      document.getElementById("lbl-cust-name").textContent = order.customerName;
+      document.getElementById("lbl-cust-phone").textContent = order.customerPhone;
+      document.getElementById("lbl-cust-address").textContent = order.customerAddress;
+
+      // Rider detail
+      const riderName = document.getElementById("lbl-rider-name");
+      if (order.status === "Delivered") {
+        document.getElementById("lbl-countdown").textContent = "Delivered!";
+        riderName.textContent = "Delivered successfully";
+      } else {
+        document.getElementById("lbl-countdown").textContent = `${order.estimatedTime} Mins`;
+        riderName.textContent = "Prashant Thapa";
+      }
+
+      // Stepper stages
+      const stages = ["Placed", "Accepted", "Preparing", "Ready for Delivery", "Delivered"];
+      const currentIdx = stages.indexOf(order.status);
+
+      // Update Stepper horizontal progress line
+      const progressPercent = currentIdx === -1 ? 0 : (currentIdx / (stages.length - 1)) * 90;
+      document.getElementById("lbl-progress-bar").style.width = `${progressPercent}%`;
+
+      // Update Stepper vertical progress line (mobile)
+      const progressPercentV = currentIdx === -1 ? 0 : (currentIdx / (stages.length - 1)) * 100;
+      document.getElementById("lbl-progress-bar-v").style.height = `${progressPercentV}%`;
+
+      stages.forEach((stage, idx) => {
+        // Desktop elements selector
+        const stepNodeH = document.getElementById(`step-h-${idx + 1}`);
+        // Mobile elements selector
+        const stepNodeV = document.getElementById(`step-v-${idx + 1}`);
+        const stepTimeV = document.getElementById(`step-time-v-${idx + 1}`);
+
+        let status = "pending";
+        let timeText = "Waiting...";
+
+        if (idx < currentIdx) {
+          status = "completed";
+          timeText = "Done";
+        } else if (idx === currentIdx) {
+          status = "active";
+          timeText = "In Progress...";
+        }
+
+        // Horizontal styling update
+        if (stepNodeH) {
+          stepNodeH.className = `step-node ${status}`;
+          stepNodeH.querySelector(".step-time").textContent = timeText;
+        }
+
+        // Vertical styling update
+        if (stepNodeV) {
+          stepNodeV.className = `step-node-v ${status}`;
+          if (stepTimeV) stepTimeV.textContent = timeText;
+        }
+      });
+
+      // Render items receipt invoice
+      const receiptContainer = document.getElementById("receipt-items-list");
+      if (receiptContainer) {
+        receiptContainer.innerHTML = order.items.map(item => {
+          return `
+            <div class="d-flex justify-content-between mb-2 small">
+              <span class="text-secondary">${item.name} <strong class="text-dark">x${item.qty}</strong></span>
+              <span>${formatNPR(item.price * item.qty)}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Update receipts numbers
+      document.getElementById("lbl-subtotal").textContent = formatNPR(order.subtotal);
+      document.getElementById("lbl-vat").textContent = formatNPR(order.vat);
+      document.getElementById("lbl-total").textContent = formatNPR(order.total);
+    }
+  </script>
+</body>
+
+</html>

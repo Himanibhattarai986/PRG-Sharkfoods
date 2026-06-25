@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | Shark Foods</title>
+  <meta name="description" content="View items in your cart and review pricing totals before checkout. Quick delivery across Kathmandu.">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .cart-header-banner {
+      padding: 40px 0;
+      background: linear-gradient(135deg, var(--accent-soft) 0%, var(--bg-primary) 100%);
+      border-bottom: 1px solid rgba(176, 75, 64, 0.05);
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Desktop Header Navigation -->
+  <nav class="navbar navbar-expand-md sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <div class="navbar-logo">SF</div>
+        <span>SHARK</span> FOODS
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2 text-dark"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-md-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="tracking.html">Track Order</a></li>
+          <li class="nav-item"><a class="nav-link" href="admin.html">Admin</a></li>
+        </ul>
+        <div class="d-flex align-items-center">
+          <a href="cart.html" class="btn btn-nav-cart d-flex align-items-center gap-2">
+            <i class="bi bi-bag-heart-fill text-danger"></i>
+            <span>Cart</span>
+            <span class="cart-text text-secondary small font-sans fw-bold"></span>
+            <span class="cart-badge">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Bottom App Bar -->
+  <div class="mobile-nav-bar d-md-none">
+    <a href="index.html" class="mobile-nav-item">
+      <i class="bi bi-house-door"></i>
+      <span>Home</span>
+    </a>
+    <a href="menu.html" class="mobile-nav-item">
+      <i class="bi bi-menu-button-wide"></i>
+      <span>Menu</span>
+    </a>
+    <a href="cart.html" class="mobile-nav-item active">
+      <i class="bi bi-bag-heart"></i>
+      <span>Cart</span>
+      <span class="mobile-cart-badge" style="display: none;">0</span>
+    </a>
+    <a href="tracking.html" class="mobile-nav-item">
+      <i class="bi bi-geo-alt"></i>
+      <span>Tracking</span>
+    </a>
+    <a href="admin.html" class="mobile-nav-item">
+      <i class="bi bi-person-workspace"></i>
+      <span>Admin</span>
+    </a>
+  </div>
+
+  <!-- Cart Header -->
+  <header class="cart-header-banner">
+    <div class="container text-center">
+      <h1 class="font-serif display-5 mb-1">Your Shopping Cart</h1>
+      <p class="text-secondary mb-0">Review items in your order bag and modify quantities before placing order.</p>
+    </div>
+  </header>
+
+  <!-- Cart Content Section -->
+  <main class="container mb-5">
+    <!-- Empty Cart Section -->
+    <div id="empty-cart-view" class="text-center py-5" style="display: none;">
+      <div class="mb-4">
+        <i class="bi bi-bag-x-fill text-danger opacity-25" style="font-size: 5.5rem;"></i>
+      </div>
+      <h2 class="font-serif fw-bold">Your cart is feeling light!</h2>
+      <p class="text-secondary max-width-500 mx-auto mb-4">
+        You haven't added any items to your order yet. Dive into our handpicked selections and find something delectable.
+      </p>
+      <a href="menu.html" class="btn btn-primary-custom px-4 py-3">Explore Menu</a>
+    </div>
+
+    <!-- Active Cart Section -->
+    <div id="active-cart-view" class="row" style="display: none;">
+      <!-- Cart Items List (Col 8) -->
+      <section class="col-lg-8">
+        <div class="cart-card">
+          <h4 class="font-serif fw-bold mb-4 border-bottom pb-2">Selected Delicacies</h4>
+          <div id="cart-items-container">
+            <!-- Dynamic Cart Items Rendered Here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Cart Totals & Actions (Col 4) -->
+      <section class="col-lg-4">
+        <div class="cart-summary-box">
+          <h4 class="font-serif fw-bold mb-4 border-bottom pb-2">Order Calculations</h4>
+          
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="summary-subtotal">Rs. 0.00</span>
+          </div>
+          
+          <div class="summary-row">
+            <span>Delivery Fee</span>
+            <span id="summary-delivery">Rs. 100.00</span>
+          </div>
+          
+          <div class="summary-row">
+            <span>VAT (13%)</span>
+            <span id="summary-vat">Rs. 0.00</span>
+          </div>
+          
+          <div class="summary-row total">
+            <span>Grand Total</span>
+            <span id="summary-total">Rs. 0.00</span>
+          </div>
+          
+          <div class="d-grid gap-2">
+            <a href="checkout.html" class="btn btn-primary-custom py-3 fw-bold">
+              Proceed to Checkout <i class="bi bi-arrow-right-short ms-1 fs-5 align-middle"></i>
+            </a>
+            <a href="menu.html" class="btn btn-secondary-custom py-3 text-center">
+              <i class="bi bi-arrow-left-short me-1 fs-5 align-middle"></i> Continue Adding Items
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <a class="navbar-brand d-flex align-items-center text-white mb-3" href="index.html">
+            <div class="navbar-logo bg-transparent border-white text-white">SF</div>
+            SHARK FOODS
+          </a>
+          <p class="text-muted">
+            The culinary destination for fine dining, artisanal bakery, and handcrafted drinks delivered safely to your home.
+          </p>
+          <div class="mt-4">
+            <a href="#" class="social-circle"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-circle"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-circle"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-2">
+          <h5>Quick Links</h5>
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="menu.html" class="footer-link">Menu</a>
+          <a href="tracking.html" class="footer-link">Track Order</a>
+          <a href="admin.html" class="footer-link">Admin Dashboard</a>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <h5>Menu Categories</h5>
+          <a href="menu.html#Starters" class="footer-link"> Starters</a>
+          <a href="menu.html#Main%20Course" class="footer-link"> Main Course</a>
+          <a href="menu.html#Drinks" class="footer-link">Drinks </a>
+          <a href="menu.html#Bakery%20Items" class="footer-link"> Bakery</a>
+        
+        </div>
+        <div class="col-lg-3">
+          <h5>Store Location</h5>
+          <p class="text-muted mb-2"><i class="bi bi-geo-alt me-2 text-danger"></i> New Baneshwor, Kathmandu, Nepal</p>
+          <p class="text-muted mb-2"><i class="bi bi-telephone me-2 text-danger"></i> +977-1-4412345</p>
+          <p class="text-muted"><i class="bi bi-envelope me-2 text-danger"></i> order@sharkfoods.com</p>
+        </div>
+      </div>
+      <hr class="my-5 border-secondary">
+      <div class="text-center text-muted-50 small">
+        <p class="mb-0">&copy; 2026 Shark Foods. All Rights Reserved. Crafted for university project demo.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Local State & App JS -->
+  <script src="js/state.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth-guard.js"></script>
+
+  <!-- Page specific Cart JS -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCartPage();
+      
+      // Re-render when cart storage fires updates
+      window.addEventListener('cart-updated', renderCartPage);
+    });
+
+    // Render cart layout
+    function renderCartPage() {
+      const cart = getCart();
+      const totals = getCartTotals();
+      
+      const emptyView = document.getElementById("empty-cart-view");
+      const activeView = document.getElementById("active-cart-view");
+      const itemsContainer = document.getElementById("cart-items-container");
+      
+      if (!emptyView || !activeView || !itemsContainer) return;
+      
+      if (cart.length === 0) {
+        emptyView.style.display = "block";
+        activeView.style.display = "none";
+        return;
+      }
+      
+      emptyView.style.display = "none";
+      activeView.style.display = "flex";
+      
+      // Render list of items
+      itemsContainer.innerHTML = cart.map(item => {
+        const itemSubtotal = item.price * item.qty;
+        return `
+          <div class="cart-item-row row g-3">
+            <div class="col-auto">
+              <img src="${item.image}" alt="${item.name}" class="cart-item-img border">
+            </div>
+            <div class="col">
+              <h5 class="cart-item-name mb-1">${item.name}</h5>
+              <div class="text-danger fw-bold small">${formatNPR(item.price)} each</div>
+            </div>
+            <div class="col-md-auto col-12 d-flex align-items-center justify-content-between gap-4">
+              <!-- Quantity Spinner -->
+              <div class="quantity-selector">
+                <button class="quantity-btn" onclick="cartQtyUpdate('${item.id}', -1)">-</button>
+                <input type="number" class="quantity-input" value="${item.qty}" min="1" readonly>
+                <button class="quantity-btn" onclick="cartQtyUpdate('${item.id}', 1)">+</button>
+              </div>
+              <!-- Subtotal price -->
+              <div class="fw-bold fs-6 text-end" style="min-width: 100px;">
+                ${formatNPR(itemSubtotal)}
+              </div>
+              <!-- Delete trigger -->
+              <button class="btn btn-link text-danger p-0" onclick="removeFromCart('${item.id}')" title="Remove Item">
+                <i class="bi bi-trash fs-5"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      
+      // Update totals displays
+      document.getElementById("summary-subtotal").textContent = formatNPR(totals.subtotal);
+      document.getElementById("summary-delivery").textContent = formatNPR(totals.deliveryCharge);
+      document.getElementById("summary-vat").textContent = formatNPR(totals.vat);
+      document.getElementById("summary-total").textContent = formatNPR(totals.total);
+    }
+
+    // Adjust quantities
+    window.cartQtyUpdate = function(itemId, change) {
+      const cart = getCart();
+      const currentItem = cart.find(item => item.id === itemId);
+      if (currentItem) {
+        const newQty = currentItem.qty + change;
+        updateCartQty(itemId, newQty);
+        renderCartPage();
+      }
+    };
+  </script>
+</body>
+</html>
