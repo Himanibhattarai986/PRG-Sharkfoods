@@ -115,11 +115,23 @@
               <form id="customer-login-form">
                 <div class="mb-3">
                   <label for="cust-email" class="form-label mb-1">Email Address *</label>
-                  <input type="email" class="form-control" id="cust-email" placeholder="customer@sharkfoods.com" required>
+                  <input
+    type="email"
+    class="form-control"
+    id="cust-email"
+    placeholder="customer@sharkfoods.com"
+    autocomplete="username"
+    required>
                 </div>
                 <div class="mb-3">
                   <label for="cust-password" class="form-label mb-1">Password *</label>
-                  <input type="password" class="form-control" id="cust-password" placeholder="••••••••" required>
+                  <input
+    type="password"
+    class="form-control"
+    id="cust-password"
+    placeholder="••••••••"
+    autocomplete="current-password"
+    required>
                 </div>
                 <button type="submit" class="btn btn-primary-custom w-100 py-3 mt-2 fw-bold">Sign In</button>
               </form>
