@@ -10,7 +10,9 @@
   <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css">
+  <!-- Favicon -->
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
 </head>
 <body>
 
@@ -26,7 +28,9 @@
       </button>
       <div class="collapse navbar-collapse" id="navbarContent">
         <ul class="navbar-nav mx-auto mb-2 mb-md-0">
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item">
+    <a class="nav-link active" href="index.html" aria-current="page">Home</a>
+</li>
           <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
           <li class="nav-item"><a class="nav-link" href="tracking.html">Track Order</a></li>
         </ul>
@@ -89,7 +93,13 @@
         <div class="col-lg-6">
           <div class="hero-image-container d-flex justify-content-center">
             <div class="hero-image-bg"></div>
-            <img src="images/heroimage.jpg" alt="Shark Foods Signature Dish" class="hero-image">
+            <img
+    src="images/heroimage.jpg"
+    alt="Shark Foods Signature Dish"
+    class="hero-image"
+    loading="lazy"
+    width="600"
+    height="600">
           </div>
         </div>
       </div>
