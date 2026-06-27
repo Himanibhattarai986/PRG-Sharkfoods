@@ -546,14 +546,20 @@
     window.handleReviewSubmit = async function(event, itemId) {
       event.preventDefault();
       
+      const submitButton = event.target.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting...";
+
       const rating = document.getElementById("review-rating").value;
       const reviewText = document.getElementById("review-text").value;
       const currentUser = getCurrentUser();
       
       if (!currentUser) {
-        showToast("Please log in to submit a review.");
-        return;
-      }
+  showToast("Please log in to submit a review.");
+  submitButton.disabled = false;
+  submitButton.textContent = "Submit Review";
+  return;
+}
       
       try {
         const response = await fetch(`/api/menu/${itemId}/reviews`, {
@@ -579,10 +585,15 @@
         } else {
           showToast(data.error || "Failed to submit review.");
         }
-      } catch (err) {
-        console.error("Error submitting review:", err);
-        showToast("Error submitting review. Please try again.");
       }
+      catch (err) {
+  console.error("Error submitting review:", err);
+  showToast("Error submitting review. Please try again.");
+} finally {
+  submitButton.disabled = false;
+  submitButton.textContent = "Submit Review";
+}
+      
     };
   </script>
 </body>
